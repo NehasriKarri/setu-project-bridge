@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, CheckCircle2, FilePlus2, Pencil, ShieldCheck, X, XCircle } from "lucide-react";
+import { Check, CheckCircle2, Copy, FilePlus2, Pencil, ShieldCheck, X, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -257,6 +257,28 @@ function AddSection({ project, role }: { project: Project; role: Role }) {
 }
 
 export function BlueprintPanel({ project, role }: { project: Project; role: Role }) {
+  async function copyBlueprint() {
+    const lines = [
+      `PROJECT BLUEPRINT — ${project.name}`,
+      "",
+      ...project.blueprint.flatMap((section) => [`${section.title}\\n${section.content}`, ""]),
+      "REQUIREMENTS",
+      ...project.requirements.map((item) => `[${item.status.toUpperCase()}] ${item.title}: ${item.detail}`),
+      "",
+      "OPEN CLARIFICATIONS",
+      ...project.questions.filter((item) => !item.answer).map((item) => `- ${item.question}`),
+      "",
+      "EXCLUDED / NOT CONFIRMED",
+      ...project.requirements.filter((item) => item.status !== "confirmed").map((item) => `- ${item.title}: ${item.status}`),
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\\n"));
+      toast.success("Blueprint copied to clipboard");
+    } catch {
+      toast.error("Clipboard access is unavailable in this browser");
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div>
@@ -271,7 +293,7 @@ export function BlueprintPanel({ project, role }: { project: Project; role: Role
           visible.
         </p>
       </div>
-      <ApprovalStatus project={project} role={role} />
+      <div className="flex flex-wrap items-center justify-between gap-3">\n        <p className="text-sm text-muted-foreground">A shared working document, not a contract.</p>\n        <Button variant="outline" size="sm" onClick={copyBlueprint}><Copy className="h-4 w-4" aria-hidden="true" /> Copy project plan</Button>\n      </div>\n      <ApprovalStatus project={project} role={role} />
       {project.blueprint.length === 0 ? (
         <EmptyState
           icon={<FilePlus2 className="h-5 w-5" aria-hidden="true" />}
