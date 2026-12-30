@@ -32,6 +32,7 @@ interface WorkspaceContextValue {
   setApproval: (projectId: string, role: Role, decision: ApprovalDecision) => void;
   updateMilestone: (projectId: string, milestoneId: string, status: MilestoneStatus) => void;
   addChangeRequest: (projectId: string, title: string, detail: string, role: Role) => void;
+  reviewChangeRequest: (projectId: string, changeId: string, status: "accepted" | "declined", impact: string) => void;
   addPrivateNote: (projectId: string, content: string) => void;
   resetDemo: () => void;
 }
@@ -228,6 +229,16 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     }));
   }
 
+  function reviewChangeRequest(projectId: string, changeId: string, status: "accepted" | "declined", impact: string): void {
+    updateProject(projectId, (project) => ({
+      ...project,
+      changeRequests: project.changeRequests.map((change) =>
+        change.id === changeId ? { ...change, status, impact: impact.trim() } : change,
+      ),
+      ...(status === "accepted" ? { approvals: { client: "pending" as const, developer: "pending" as const } } : {}),
+    }));
+  }
+
   function addPrivateNote(projectId: string, content: string): void {
     const note: PrivateNote = {
       id: `note-${Date.now()}`,
@@ -263,6 +274,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         setApproval,
         updateMilestone,
         addChangeRequest,
+        reviewChangeRequest,
         addPrivateNote,
         resetDemo,
       }}
