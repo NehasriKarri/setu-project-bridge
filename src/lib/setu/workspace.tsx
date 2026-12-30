@@ -1,7 +1,7 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { demoAnalysisService } from "./analysis";
 import { demoProjects } from "./demo-data";
-import { InMemoryProjectPersistence } from "./persistence";
+import { BrowserProjectPersistence } from "./persistence";
 import type {
   ApprovalDecision,
   BlueprintSection,
@@ -43,9 +43,15 @@ function nowLabel(): string {
 }
 
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
-  const [persistence] = useState(() => new InMemoryProjectPersistence(demoProjects));
+  const [persistence] = useState(() => new BrowserProjectPersistence(demoProjects));
   const [projects, setProjects] = useState<Project[]>(() => persistence.listSnapshot());
   const [activeProjectId, setActiveProjectId] = useState(demoProjects[0]?.id ?? "");
+
+  useEffect(() => {
+    const savedProjects = persistence.hydrate();
+    setProjects(savedProjects);
+    setActiveProjectId(savedProjects[0]?.id ?? "");
+  }, [persistence]);
 
   const activeProject = projects.find((project) => project.id === activeProjectId) ?? projects[0];
 
