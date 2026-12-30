@@ -12,22 +12,23 @@ export interface ProjectPersistence {
 
 function isProjectList(value: unknown): value is Project[] {
   if (!Array.isArray(value)) return false;
-  return value.every(
-    (item) =>
-      typeof item === "object" &&
-      item !== null &&
-      typeof item.id === "string" &&
-      typeof item.name === "string" &&
-      typeof item.originalRequest === "string" &&
-      Array.isArray(item.requirements) &&
-      Array.isArray(item.questions) &&
-      Array.isArray(item.blueprint) &&
-      Array.isArray(item.milestones) &&
-      Array.isArray(item.changeRequests) &&
-      Array.isArray(item.privateNotes) &&
-      typeof item.approvals === "object" &&
-      item.approvals !== null,
-  );
+  return value.every((item) => {
+    if (typeof item !== "object" || item === null) return false;
+    const project = item as Record<string, unknown>;
+    return (
+      typeof project.id === "string" &&
+      typeof project.name === "string" &&
+      typeof project.originalRequest === "string" &&
+      Array.isArray(project.requirements) &&
+      Array.isArray(project.questions) &&
+      Array.isArray(project.blueprint) &&
+      Array.isArray(project.milestones) &&
+      Array.isArray(project.changeRequests) &&
+      Array.isArray(project.privateNotes) &&
+      typeof project.approvals === "object" &&
+      project.approvals !== null
+    );
+  });
 }
 
 /**
