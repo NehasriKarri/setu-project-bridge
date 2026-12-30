@@ -32,7 +32,7 @@ interface WorkspaceContextValue {
   setApproval: (projectId: string, role: Role, decision: ApprovalDecision) => void;
   updateMilestone: (projectId: string, milestoneId: string, status: MilestoneStatus) => void;
   addChangeRequest: (projectId: string, title: string, detail: string, role: Role) => void;
-  reviewChangeRequest: (projectId: string, changeId: string, status: "accepted" | "declined", impact: string) => void;
+  reviewChangeRequest: (projectId: string, changeId: string, status: "open" | "accepted" | "declined", impact: string) => void;
   addPrivateNote: (projectId: string, content: string) => void;
   resetDemo: () => void;
 }
