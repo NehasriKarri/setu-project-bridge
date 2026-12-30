@@ -83,18 +83,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SETU · A bridge from intent to execution" },
+      { title: "SETU · Client and developer collaboration demo" },
       {
         name: "description",
         content:
-          "A two-sided workspace for turning client requests into agreed, traceable project blueprints.",
+          "A student hackathon demo for reviewing client requests and agreeing project blueprints.",
       },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "SETU · A bridge from intent to execution" },
+      { property: "og:title", content: "SETU · Client and developer collaboration demo" },
       {
         property: "og:description",
         content:
-          "A two-sided workspace for turning client requests into agreed, traceable project blueprints.",
+          "A student hackathon demo for reviewing client requests and agreeing project blueprints.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

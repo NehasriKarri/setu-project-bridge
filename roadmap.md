@@ -1,6 +1,6 @@
 # SETU milestone tracker
 
-## First frontend milestone
+## Hackathon frontend milestone
 
 - [x] Role-selection entry screen and visible demo role switch.
 - [x] Shared sample project with conservative mock analysis and evidence provenance.

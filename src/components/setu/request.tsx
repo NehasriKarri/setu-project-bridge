@@ -170,7 +170,7 @@ export function RequestPanel({ project, onCreated }: { project: Project; onCreat
           Client intake
         </p>
         <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
-          Start with the client’s words.
+          Submit and review a client request.
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
           The original request stays available as evidence. Later edits and answers are shown

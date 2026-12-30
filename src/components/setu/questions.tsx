@@ -133,7 +133,7 @@ export function QuestionsPanel({ project, role }: { project: Project; role: Role
           Shared clarification log
         </p>
         <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
-          Questions make the blueprint honest.
+          Clarify what is still unclear.
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
           Answers are added as client clarification evidence. They do not rewrite the original

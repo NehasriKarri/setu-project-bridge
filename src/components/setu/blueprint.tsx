@@ -264,7 +264,7 @@ export function BlueprintPanel({ project, role }: { project: Project; role: Role
           Shared project blueprint
         </p>
         <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
-          A clear agreement before execution.
+          Review and approve the project blueprint.
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
           Both roles can review and edit the working blueprint. Every section keeps its provenance

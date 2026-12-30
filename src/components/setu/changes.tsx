@@ -31,7 +31,7 @@ export function ChangesPanel({ project, role }: { project: Project; role: Role }
             Scope changes
           </p>
           <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
-            Changes stay visible.
+            Discuss changes to the approved blueprint.
           </h1>
         </div>
         <EmptyState
@@ -50,7 +50,7 @@ export function ChangesPanel({ project, role }: { project: Project; role: Role }
           Scope changes
         </p>
         <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
-          Changes stay visible.
+          Discuss changes to the approved blueprint.
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
           A change request is a new conversation, not an invisible edit to the approved blueprint.

@@ -132,7 +132,7 @@ export function WorkspaceShell({
             })}
           </div>
           <div className="mt-6 hidden rounded-xl border border-border bg-background/70 p-4 lg:block">
-            <p className="text-xs font-semibold text-foreground">A bridge, not a black box</p>
+            <p className="text-xs font-semibold text-foreground">Why evidence is shown</p>
             <p className="mt-2 text-xs leading-5 text-muted-foreground">
               SETU keeps requests, answers, suggestions and edits visible as separate evidence.
             </p>

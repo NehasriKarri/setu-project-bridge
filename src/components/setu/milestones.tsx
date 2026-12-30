@@ -37,7 +37,7 @@ export function MilestonesPanel({ project, role }: { project: Project; role: Rol
         <div>
           <p className="text-sm font-medium uppercase tracking-[0.12em] text-primary">Execution</p>
           <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
-            Milestones follow agreement.
+            Approve the blueprint before starting tasks.
           </h1>
         </div>
         <EmptyState
@@ -55,7 +55,7 @@ export function MilestonesPanel({ project, role }: { project: Project; role: Rol
         <div>
           <p className="text-sm font-medium uppercase tracking-[0.12em] text-primary">Execution</p>
           <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
-            A lightweight path to done.
+            Track project milestones.
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
             Tasks are visible to both roles.{" "}

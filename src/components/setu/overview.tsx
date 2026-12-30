@@ -147,7 +147,7 @@ export function OverviewPanel({
                 <div>
                   <p className="text-sm font-medium text-foreground">The agreement is in place</p>
                   <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                    Track execution or raise a change request without losing the original blueprint.
+                    View milestones or add a change request without editing the approved blueprint.
                   </p>
                   <Button
                     variant="link"

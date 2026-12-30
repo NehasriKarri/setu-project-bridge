@@ -16,7 +16,7 @@ export const Route = createFileRoute("/client")({
       { property: "og:title", content: "Client Portal · SETU" },
       {
         property: "og:description",
-        content: "A clear bridge from client intent to a shared project blueprint.",
+        content: "Review a request, answer questions and approve a shared project blueprint.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -2,9 +2,15 @@
 
 SETU is a two-sided collaboration workspace for clients and developers. It turns an unstructured client request into an agreed, traceable project blueprint before work begins. The name means a bridge between client intent and developer execution.
 
+## Why I built this
+
+I built SETU as a student hackathon project to explore a common collaboration problem: a client request can mix confirmed decisions, assumptions and missing information. I wanted to see whether a simple shared workspace could keep those things separate instead of turning every sentence into a task.
+
+This version focuses on the browser workflow. The client and developer views use the same local project state, and every candidate requirement keeps its evidence visible. I deliberately left authentication, remote storage and real AI extraction out of this milestone.
+
 ## Current status
 
-This is the **first frontend milestone**. It is a polished, responsive demo with realistic local data and working local interactions. It is not a complete product and does not claim to provide persistence, authentication, secure role-based access, or live AI analysis.
+This is a **frontend-only hackathon demo** with sample data and working local interactions. It is not a complete product. There is no remote persistence, authentication, secure role-based access or live AI analysis.
 
 ## Run locally
 
@@ -15,7 +21,7 @@ bun install
 bun run dev
 ```
 
-Open the local URL printed by the dev server. To check the production build:
+Open the local URL printed by the dev server. To run the build and tests:
 
 ```sh
 bun run build
@@ -39,7 +45,7 @@ The reset icon in the project sidebar restores the original sample data for the 
 
 - `src/lib/setu/types.ts` contains the shared typed models: `Project`, `Requirement`, `EvidenceSource`, `ClarificationQuestion`, `BlueprintSection`, `Milestone`, `ChangeRequest` and `PrivateNote`.
 - `src/lib/setu/demo-data.ts` contains the seeded Northstar Ceramics project. Demo data is not loaded from a server.
-- `src/lib/setu/analysis.ts` defines `RequirementAnalysisService` and a deterministic `MockRequirementAnalysisService`. It only confirms explicit statements and keeps ambiguous statements unclear. It is not an AI integration.
+- `src/lib/setu/analysis.ts` defines `RequirementAnalysisService` and a deterministic `MockRequirementAnalysisService`. The mock uses sentence and keyword rules to confirm explicit statements and keep ambiguous statements unclear. It does not call an AI model or external analysis service.
 - `src/lib/setu/persistence.ts` defines `ProjectPersistence` and an explicitly session-only `InMemoryProjectPersistence`. A future repository can replace this boundary.
 - `src/lib/setu/workspace.tsx` owns the shared local project state and workflow actions used by both portals.
 - `src/components/setu/` contains the reusable workspace shell, evidence components and role-specific panels.

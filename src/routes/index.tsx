@@ -15,16 +15,16 @@ import { useWorkspace } from "@/lib/setu/workspace";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SETU · A bridge from intent to execution" },
+      { title: "SETU · Client and developer collaboration demo" },
       {
         name: "description",
         content:
-          "SETU turns an unstructured client request into an agreed, traceable project blueprint before work begins.",
+          "A frontend demo for reviewing client requests, keeping evidence visible and agreeing a project blueprint.",
       },
-      { property: "og:title", content: "SETU · A bridge from intent to execution" },
+      { property: "og:title", content: "SETU · Client and developer collaboration demo" },
       {
         property: "og:description",
-        content: "A two-sided collaboration workspace for clients and developers.",
+        content: "A student hackathon demo for client and developer collaboration.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -42,23 +42,23 @@ function Home() {
       <header className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-6 sm:px-8 lg:px-12">
         <SetuLogo />
         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" /> First
-          milestone · demo
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" /> Student
+          hackathon demo
         </span>
       </header>
       <main className="mx-auto max-w-[1400px] px-5 pb-16 sm:px-8 lg:px-12">
         <section className="grid items-center gap-12 py-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20 lg:py-20">
           <div>
             <p className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.16em] text-primary">
-              <GitBranch className="h-4 w-4" aria-hidden="true" /> Client intent · developer
-              execution
+              <GitBranch className="h-4 w-4" aria-hidden="true" /> Client and developer
+              collaboration demo
             </p>
             <h1 className="mt-6 max-w-2xl font-display text-5xl leading-[1.04] tracking-[-0.02em] text-foreground sm:text-6xl lg:text-7xl">
-              A bridge between what you mean and what gets built.
+              Turn a client request into a shared project blueprint.
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
-              SETU turns an unstructured request into a shared, evidence-backed blueprint — so both
-              sides can agree before work begins.
+              This demo lets a client and developer review the same request, keep source quotes
+              attached, ask questions and approve a blueprint before tasks begin.
             </p>
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               <Link
@@ -99,7 +99,7 @@ function Home() {
                 </div>
                 <h2 className="mt-6 text-lg font-semibold text-foreground">Developer Portal</h2>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  Review evidence, clarify scope and shape an executable plan.
+                  Review evidence, ask questions and edit the project blueprint.
                 </p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
                   Enter as developer <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -120,10 +120,10 @@ function Home() {
               <div className="border-b border-border bg-secondary/45 px-5 py-4 sm:px-7">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                    The SETU bridge
+                    How the demo works
                   </span>
                   <span className="rounded-full bg-success/10 px-2.5 py-1 text-xs font-medium text-success">
-                    Traceable by design
+                    Source quotes stay visible
                   </span>
                 </div>
               </div>
@@ -163,7 +163,7 @@ function Home() {
                 <div className="flex items-center gap-3 py-2 pl-5">
                   <span className="h-8 w-px bg-primary/40" aria-hidden="true" />
                   <span className="text-xs text-muted-foreground">
-                    Questions become shared clarity
+                    Answers are stored as separate evidence
                   </span>
                 </div>
                 <div className="rounded-xl border border-primary/25 bg-primary/5 p-4">
@@ -187,7 +187,7 @@ function Home() {
                 </p>
                 <h2 className="mt-2 text-lg font-semibold text-foreground">{project.name}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  A realistic sample project with requirements, questions, approvals and milestones.
+                  The included sample has requirements, questions, approvals and milestones.
                 </p>
               </div>
               <Link
@@ -202,7 +202,7 @@ function Home() {
         )}
       </main>
       <footer className="border-t border-border px-5 py-6 text-center text-xs text-muted-foreground sm:px-8">
-        SETU · a calmer way to reach a shared understanding.
+        SETU · student hackathon demo. Local data only.
       </footer>
     </div>
   );

@@ -22,7 +22,7 @@ function AnalysisPanel({ project }: { project: Project }) {
           Developer review
         </p>
         <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
-          Evidence before estimation.
+          Review the request and its evidence.
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
           Review the client’s words, then ask questions about anything unclear or missing. A

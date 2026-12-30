@@ -28,11 +28,11 @@ export function PrivateNotesPanel({ project }: { project: Project }) {
               Developer-only space
             </p>
             <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
-              Private notes, kept out of the client view.
+              Private developer notes.
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-              These notes are rendered only in the Developer Portal. This is a demo separation, not
-              secure role-based access control.
+              These notes are only rendered in the Developer Portal in this demo. They are not
+              protected by authentication or server-side permissions.
             </p>
           </div>
         </div>
