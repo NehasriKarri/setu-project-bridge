@@ -41,6 +41,38 @@ function Home() {
 
   return (
     <div className="min-h-screen overflow-hidden bg-background text-foreground">
+      <div
+        aria-hidden="true"
+        className="setu-intro fixed inset-0 z-[100] flex items-center justify-center bg-[#f5f0e7] text-[#39251f]"
+      >
+        <div className="setu-intro-frame absolute inset-5 border border-[#39251f]/15 sm:inset-8" />
+        <div className="relative flex flex-col items-center px-6 text-center">
+          <p className="setu-intro-kicker text-[10px] font-semibold uppercase tracking-[0.32em] text-[#986044]">
+            A clearer way to begin
+          </p>
+          <div className="setu-intro-brand mt-8 flex items-center gap-3">
+            <svg aria-hidden="true" className="h-12 w-12 text-[#986044] sm:h-14 sm:w-14" viewBox="0 0 32 32" fill="none">
+              <path d="M5 23.5h22M8 23.5V13m16 10.5V13M5 13h22" stroke="currentColor" strokeWidth="1.7" />
+              <path d="M8 13c2.5-5.3 13.5-5.3 16 0" stroke="currentColor" strokeWidth="1.7" />
+              <path d="M12 13v5m8-5v5" stroke="currentColor" strokeWidth="1.7" />
+            </svg>
+            <span className="font-display text-5xl font-semibold tracking-[0.16em] sm:text-6xl">SETU</span>
+          </div>
+          <div className="setu-intro-rule mt-8 h-px w-0 bg-[#986044]" />
+          <p className="setu-intro-tagline mt-5 font-display text-xl italic text-[#725344] sm:text-2xl">
+            From first thought to shared direction.
+          </p>
+          <span className="setu-intro-index mt-12 text-[9px] font-medium uppercase tracking-[0.28em] text-[#986044]/75">
+            Client · Developer · One understanding
+          </span>
+        </div>
+        <span className="setu-intro-corner absolute bottom-8 left-10 text-[9px] uppercase tracking-[0.22em] text-[#986044]/65">
+          Make the brief make sense
+        </span>
+        <span className="setu-intro-corner absolute bottom-8 right-10 text-[9px] uppercase tracking-[0.22em] text-[#986044]/65">
+          Est. for better beginnings
+        </span>
+      </div>
       <header className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 sm:px-8 lg:px-14">
         <SetuLogo />
         <div className="flex items-center gap-3">
