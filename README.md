@@ -39,14 +39,14 @@ bun run test
 7. Request changes or approve the blueprint. Milestones and change requests unlock only when both roles approve.
 8. Update milestone statuses as the developer and add private notes in the developer-only area.
 
-The reset icon in the project sidebar restores the original sample data for the current session.
+Changes are saved in this browser's local storage, so the demo survives a refresh on the same browser. The reset icon in the project sidebar restores the original sample data. Data is not synced to another device or account.
 
 ## Architecture
 
 - `src/lib/setu/types.ts` contains the shared typed models: `Project`, `Requirement`, `EvidenceSource`, `ClarificationQuestion`, `BlueprintSection`, `Milestone`, `ChangeRequest` and `PrivateNote`.
 - `src/lib/setu/demo-data.ts` contains the seeded Northstar Ceramics project. Demo data is not loaded from a server.
 - `src/lib/setu/analysis.ts` defines `RequirementAnalysisService` and a deterministic `MockRequirementAnalysisService`. The mock uses sentence and keyword rules to confirm explicit statements and keep ambiguous statements unclear. It does not call an AI model or external analysis service.
-- `src/lib/setu/persistence.ts` defines `ProjectPersistence` and an explicitly session-only `InMemoryProjectPersistence`. A future repository can replace this boundary.
+- `src/lib/setu/persistence.ts` defines `ProjectPersistence` and `BrowserProjectPersistence`. Demo changes are stored in browser local storage only; a future remote repository can replace this boundary.
 - `src/lib/setu/workspace.tsx` owns the shared local project state and workflow actions used by both portals.
 - `src/components/setu/` contains the reusable workspace shell, evidence components and role-specific panels.
 - `src/routes/` contains the entry screen and the `/client` and `/developer` routes.
@@ -54,7 +54,7 @@ The reset icon in the project sidebar restores the original sample data for the 
 ## Not implemented yet
 
 - Real authentication, accounts, authorization or secure role-based access.
-- Database or remote persistence. Refreshing the browser resets local changes.
+- Database or remote persistence. Browser-local demo data is not synced across devices, browsers or accounts.
 - A real extraction or AI provider. The analysis service is a conservative local mock.
 - Real email notifications, file uploads, payments, external integrations or deployment.
 - Server-side enforcement of private notes. They are separated in the UI and state model for this demo, but are not a security boundary.

@@ -145,3 +145,65 @@
   button, a, summary, select { -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 3px; }
 }
+
+
+@keyframes setu-intro-leave {
+  0%, 68% { transform: translateY(0); }
+  100% { transform: translateY(-101%); }
+}
+
+@keyframes setu-intro-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes setu-intro-rule {
+  from { width: 0; }
+  to { width: min(15rem, 52vw); }
+}
+
+.setu-intro {
+  animation: setu-intro-leave 2.15s cubic-bezier(0.76, 0, 0.24, 1) 0.15s forwards;
+  pointer-events: none;
+}
+
+.setu-intro-frame {
+  animation: setu-intro-rise 0.8s ease-out both;
+}
+
+.setu-intro-kicker,
+.setu-intro-brand,
+.setu-intro-tagline,
+.setu-intro-index,
+.setu-intro-corner {
+  opacity: 0;
+  animation: setu-intro-rise 0.75s ease-out forwards;
+}
+
+.setu-intro-kicker { animation-delay: 0.18s; }
+.setu-intro-brand { animation-delay: 0.38s; }
+.setu-intro-tagline { animation-delay: 0.88s; }
+.setu-intro-index { animation-delay: 1.05s; }
+.setu-intro-corner { animation-delay: 0.7s; }
+
+.setu-intro-rule {
+  animation: setu-intro-rule 0.7s ease-out 0.72s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .setu-intro,
+  .setu-intro-frame,
+  .setu-intro-kicker,
+  .setu-intro-brand,
+  .setu-intro-tagline,
+  .setu-intro-index,
+  .setu-intro-corner,
+  .setu-intro-rule {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  .setu-intro {
+    visibility: hidden;
+  }
+}

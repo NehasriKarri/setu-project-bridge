@@ -60,6 +60,7 @@ export interface ChangeRequest {
   requestedBy: Role;
   status: "open" | "accepted" | "declined";
   createdAt: string;
+  impact?: string;
 }
 
 export interface PrivateNote {

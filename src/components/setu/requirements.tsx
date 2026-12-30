@@ -5,10 +5,6 @@ import { EmptyState } from "./empty-state";
 import type { Project, Requirement, RequirementStatus } from "@/lib/setu/types";
 import { countRequirements } from "@/lib/setu/project-utils";
 
-const suggestedQuestions: Record<string, string> = {
-  "Order cancellation or amendment policy": "Can a stockist cancel or amend an order after submitting it? If so, what is the cutoff?",
-};
-
 function RequirementCard({
   requirement,
   originalRequest,
@@ -18,7 +14,9 @@ function RequirementCard({
 }) {
   const [expanded, setExpanded] = useState(false);
   const originalEvidence = requirement.evidence.filter((item) => item.kind === "original_request");
-  const clarificationEvidence = requirement.evidence.filter((item) => item.kind === "client_clarification");
+  const clarificationEvidence = requirement.evidence.filter(
+    (item) => item.kind === "client_clarification",
+  );
   const missing = requirement.status === "missing";
 
   return (
@@ -31,10 +29,20 @@ function RequirementCard({
       >
         <span className="min-w-0">
           <span className="block font-semibold leading-6 text-foreground">{requirement.title}</span>
-          <span className="mt-1.5 block text-sm leading-6 text-muted-foreground">{requirement.detail}</span>
+          <span className="mt-1.5 block text-sm leading-6 text-muted-foreground">
+            {requirement.detail}
+          </span>
           <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-primary">
-            {expanded ? "Hide evidence" : missing ? "See what needs deciding" : "See source evidence"}
-            {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+            {expanded
+              ? "Hide evidence"
+              : missing
+                ? "See what needs deciding"
+                : "See source evidence"}
+            {expanded ? (
+              <ChevronUp className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" />
+            )}
           </span>
         </span>
         <span className="flex shrink-0 flex-col items-end gap-2">
@@ -48,12 +56,15 @@ function RequirementCard({
               <NoEvidenceBadge />
               <p className="text-sm font-medium text-foreground">Not mentioned in the request</p>
               <p className="text-sm leading-6 text-muted-foreground">
-                This detail is not present in the client's original message. It should be discussed before it is added to the agreed scope.
+                This detail is not present in the client's original message. It should be discussed
+                before it is added to the agreed scope.
               </p>
               <div className="rounded-xl border border-[#D8C7B8] bg-card p-3.5">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Suggested question</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Suggested question
+                </p>
                 <p className="mt-1.5 text-sm leading-6 text-foreground">
-                  {suggestedQuestions[requirement.title] ?? `What should the project team decide about: ${requirement.title.toLowerCase()}?`}
+                  What should the project team decide about: {requirement.title.toLowerCase()}?
                 </p>
               </div>
             </div>
@@ -62,9 +73,14 @@ function RequirementCard({
               {originalEvidence.map((evidence) => {
                 const exactPhraseExists = originalRequest.includes(evidence.quote);
                 return (
-                  <div key={evidence.id} className="rounded-xl border border-[#D8C7B8] bg-card p-3.5">
+                  <div
+                    key={evidence.id}
+                    className="rounded-xl border border-[#D8C7B8] bg-card p-3.5"
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Highlighted source · original request</span>
+                      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        Highlighted source · original request
+                      </span>
                       <span className="text-xs text-muted-foreground">{evidence.author}</span>
                     </div>
                     {exactPhraseExists ? (
@@ -72,23 +88,42 @@ function RequirementCard({
                         “{evidence.quote}”
                       </blockquote>
                     ) : (
-                      <p className="mt-2 text-sm text-destructive">The stored source phrase could not be matched to the current original request. It has not been replaced with another quote.</p>
+                      <p className="mt-2 text-sm text-destructive">
+                        The stored source phrase could not be matched to the current original
+                        request. It has not been replaced with another quote.
+                      </p>
                     )}
                   </div>
                 );
               })}
               {clarificationEvidence.map((evidence) => (
-                <div key={evidence.id} className="rounded-xl border border-[#C8D2C1] bg-[#F0F3EC] p-3.5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#40533E]">Separate client clarification</p>
-                  <blockquote className="mt-2 text-sm leading-6 text-foreground">“{evidence.quote}”</blockquote>
-                  <p className="mt-2 text-xs text-muted-foreground">{evidence.author} · {evidence.createdAt}</p>
+                <div
+                  key={evidence.id}
+                  className="rounded-xl border border-[#C8D2C1] bg-[#F0F3EC] p-3.5"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#40533E]">
+                    Separate client clarification
+                  </p>
+                  <blockquote className="mt-2 text-sm leading-6 text-foreground">
+                    “{evidence.quote}”
+                  </blockquote>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {evidence.author} · {evidence.createdAt}
+                  </p>
                 </div>
               ))}
-              {requirement.evidence.filter((item) => item.kind !== "original_request" && item.kind !== "client_clarification").map((evidence) => (
-                <EvidenceQuote key={evidence.id} evidence={evidence} />
-              ))}
+              {requirement.evidence
+                .filter(
+                  (item) =>
+                    item.kind !== "original_request" && item.kind !== "client_clarification",
+                )
+                .map((evidence) => (
+                  <EvidenceQuote key={evidence.id} evidence={evidence} />
+                ))}
               {originalEvidence.length === 0 && clarificationEvidence.length === 0 && (
-                <p className="text-sm text-muted-foreground">No client source has been attached to this item yet.</p>
+                <p className="text-sm text-muted-foreground">
+                  No client source has been attached to this item yet.
+                </p>
               )}
             </div>
           )}
@@ -116,15 +151,23 @@ function RequirementGroup({
   return (
     <section>
       <div className="mb-3 flex items-center gap-2">
-        {status === "confirmed" && <ShieldCheck className="h-4 w-4 text-success" aria-hidden="true" />}
+        {status === "confirmed" && (
+          <ShieldCheck className="h-4 w-4 text-success" aria-hidden="true" />
+        )}
         {status === "unclear" && <CircleHelp className="h-4 w-4 text-warning" aria-hidden="true" />}
-        {status === "missing" && <FileQuestion className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
+        {status === "missing" && (
+          <FileQuestion className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+        )}
         <h3 className="text-sm font-semibold text-foreground">{labels[status]}</h3>
         <span className="text-xs text-muted-foreground">{requirements.length}</span>
       </div>
       <div className="space-y-3">
         {requirements.map((requirement) => (
-          <RequirementCard key={requirement.id} requirement={requirement} originalRequest={originalRequest} />
+          <RequirementCard
+            key={requirement.id}
+            requirement={requirement}
+            originalRequest={originalRequest}
+          />
         ))}
       </div>
     </section>
@@ -138,7 +181,9 @@ export function RequirementExplorer({ project }: { project: Project }) {
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {statuses.map((status) => (
           <div key={status} className="rounded-2xl border border-border bg-card p-3.5 sm:p-4">
-            <p className="text-2xl font-semibold text-foreground">{countRequirements(project, status)}</p>
+            <p className="text-2xl font-semibold text-foreground">
+              {countRequirements(project, status)}
+            </p>
             <p className="mt-1 text-xs capitalize text-muted-foreground">{status}</p>
           </div>
         ))}
@@ -146,9 +191,12 @@ export function RequirementExplorer({ project }: { project: Project }) {
       <div className="rounded-2xl border border-[#D8C7B8] bg-[#F5EFE6] p-4 text-sm leading-6 text-foreground">
         <p className="font-semibold">Follow the evidence, not the assumption.</p>
         <p className="mt-1 text-muted-foreground">
-          Open any item to see the original wording behind it. Missing items have no quote; client answers are kept as separate clarification evidence.
+          Open any item to see the original wording behind it. Missing items have no quote; client
+          answers are kept as separate clarification evidence.
         </p>
-        <p className="mt-2 text-xs text-muted-foreground">Demo analysis uses local rules, not a live AI service.</p>
+        <p className="mt-2 text-xs text-muted-foreground">
+          Demo analysis uses local rules, not a live AI service.
+        </p>
       </div>
       {project.requirements.length === 0 ? (
         <EmptyState
@@ -161,7 +209,9 @@ export function RequirementExplorer({ project }: { project: Project }) {
           <RequirementGroup
             key={status}
             status={status}
-            requirements={project.requirements.filter((requirement) => requirement.status === status)}
+            requirements={project.requirements.filter(
+              (requirement) => requirement.status === status,
+            )}
             originalRequest={project.originalRequest}
           />
         ))

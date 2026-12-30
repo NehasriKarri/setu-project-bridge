@@ -1,7 +1,7 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { demoAnalysisService } from "./analysis";
 import { demoProjects } from "./demo-data";
-import { InMemoryProjectPersistence } from "./persistence";
+import { BrowserProjectPersistence } from "./persistence";
 import type {
   ApprovalDecision,
   BlueprintSection,
@@ -19,7 +19,7 @@ interface WorkspaceContextValue {
   activeProjectId: string;
   selectProject: (projectId: string) => void;
   createProject: (input: NewProjectInput) => Promise<Project>;
-  updateRequest: (projectId: string, requestText: string) => void;
+  updateRequest: (projectId: string, requestText: string) => Promise<void>;
   addQuestion: (projectId: string, question: string, requirementId?: string) => void;
   answerQuestion: (projectId: string, questionId: string, answer: string) => void;
   updateBlueprintSection: (
@@ -32,6 +32,12 @@ interface WorkspaceContextValue {
   setApproval: (projectId: string, role: Role, decision: ApprovalDecision) => void;
   updateMilestone: (projectId: string, milestoneId: string, status: MilestoneStatus) => void;
   addChangeRequest: (projectId: string, title: string, detail: string, role: Role) => void;
+  reviewChangeRequest: (
+    projectId: string,
+    changeId: string,
+    status: "open" | "accepted" | "declined",
+    impact: string,
+  ) => void;
   addPrivateNote: (projectId: string, content: string) => void;
   resetDemo: () => void;
 }
@@ -43,14 +49,24 @@ function nowLabel(): string {
 }
 
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
-  const [persistence] = useState(() => new InMemoryProjectPersistence(demoProjects));
+  const [persistence] = useState(() => new BrowserProjectPersistence(demoProjects));
   const [projects, setProjects] = useState<Project[]>(() => persistence.listSnapshot());
   const [activeProjectId, setActiveProjectId] = useState(demoProjects[0]?.id ?? "");
+
+  useEffect(() => {
+    const savedProjects = persistence.hydrate();
+    setProjects(savedProjects);
+    const savedActiveId = persistence.loadActiveProjectId();
+    const activeIdExists = savedProjects.some((project) => project.id === savedActiveId);
+    const nextActiveId = activeIdExists ? savedActiveId! : (savedProjects[0]?.id ?? "");
+    setActiveProjectId(nextActiveId);
+    if (nextActiveId) persistence.saveActiveProjectId(nextActiveId);
+  }, [persistence]);
 
   const activeProject = projects.find((project) => project.id === activeProjectId) ?? projects[0];
 
   function updateProject(projectId: string, updater: (project: Project) => Project): void {
-    const current = projects.find((project) => project.id === projectId);
+    const current = persistence.listSnapshot().find((project) => project.id === projectId);
     if (!current) return;
     const updated = updater(current);
     persistence.saveProject(updated);
@@ -80,14 +96,55 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     persistence.saveProject(project);
     setProjects((items) => [...items, project]);
     setActiveProjectId(project.id);
+    persistence.saveActiveProjectId(project.id);
     return project;
   }
 
-  function updateRequest(projectId: string, requestText: string): void {
+  async function updateRequest(projectId: string, requestText: string): Promise<void> {
+    const current = projects.find((project) => project.id === projectId);
+    const trimmedRequest = requestText.trim();
+    if (!current || !trimmedRequest) return;
+
+    const analysedRequirements = await demoAnalysisService.analyze(trimmedRequest);
+
+    const requirements = analysedRequirements.map((requirement) => {
+      const previous = current.requirements.find((item) => item.title === requirement.title);
+      if (!previous) return requirement;
+
+      const clarificationEvidence = previous.evidence.filter(
+        (item) => item.kind === "client_clarification",
+      );
+      if (!clarificationEvidence.length) return requirement;
+
+      const latestAnswer = clarificationEvidence[clarificationEvidence.length - 1];
+      const uncertain =
+        /\b(maybe|perhaps|possibly|not sure|undecided|haven't decided|have not decided|could|might|unsure)\b/i.test(
+          latestAnswer.quote,
+        );
+
+      return {
+        ...requirement,
+        status: uncertain ? ("unclear" as const) : ("confirmed" as const),
+        evidence: [...requirement.evidence, ...clarificationEvidence],
+      };
+    });
+
+    const questions = current.questions.map((question) => {
+      if (!question.requirementId) return question;
+      const previous = current.requirements.find((item) => item.id === question.requirementId);
+      const matching = previous
+        ? requirements.find((item) => item.title === previous.title)
+        : undefined;
+      return { ...question, requirementId: matching?.id };
+    });
+
     updateProject(projectId, (project) => ({
       ...project,
-      requestText: requestText.trim(),
+      requestText: trimmedRequest,
       requestEdited: true,
+      requirements,
+      questions,
+      approvals: { client: "pending", developer: "pending" },
     }));
   }
 
@@ -121,7 +178,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       const requirements = project.requirements.map((requirement) => {
         if (requirement.id !== question.requirementId) return requirement;
         const clarification = answer.trim();
-        const stillUnclear = /\\b(maybe|perhaps|possibly|not sure|undecided|haven't decided|have not decided|could|might|unsure)\\b/i.test(clarification);
+        const stillUnclear =
+          /\b(maybe|perhaps|possibly|not sure|undecided|haven't decided|have not decided|could|might|unsure)\b/i.test(
+            clarification,
+          );
         return {
           ...requirement,
           // A direct, non-hedged client answer resolves the linked item in this demo.
@@ -145,6 +205,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         questions: project.questions.map((item) =>
           item.id === questionId ? updatedQuestion : item,
         ),
+        approvals: { client: "pending", developer: "pending" },
       };
     });
   }
@@ -157,6 +218,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   ): void {
     updateProject(projectId, (project) => ({
       ...project,
+      approvals: { client: "pending", developer: "pending" },
       blueprint: project.blueprint.map((section) =>
         section.id === sectionId
           ? {
@@ -188,6 +250,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     };
     updateProject(projectId, (project) => ({
       ...project,
+      approvals: { client: "pending", developer: "pending" },
       blueprint: [...project.blueprint, section],
     }));
   }
@@ -223,6 +286,23 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     }));
   }
 
+  function reviewChangeRequest(
+    projectId: string,
+    changeId: string,
+    status: "open" | "accepted" | "declined",
+    impact: string,
+  ): void {
+    updateProject(projectId, (project) => ({
+      ...project,
+      changeRequests: project.changeRequests.map((change) =>
+        change.id === changeId ? { ...change, status, impact: impact.trim() } : change,
+      ),
+      ...(status === "accepted"
+        ? { approvals: { client: "pending" as const, developer: "pending" as const } }
+        : {}),
+    }));
+  }
+
   function addPrivateNote(projectId: string, content: string): void {
     const note: PrivateNote = {
       id: `note-${Date.now()}`,
@@ -239,7 +319,9 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   function resetDemo(): void {
     persistence.replaceAll(demoProjects);
     setProjects(demoProjects);
-    setActiveProjectId(demoProjects[0]?.id ?? "");
+    const nextActiveId = demoProjects[0]?.id ?? "";
+    setActiveProjectId(nextActiveId);
+    persistence.saveActiveProjectId(nextActiveId);
   }
 
   return (
@@ -248,7 +330,11 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         projects,
         activeProject,
         activeProjectId,
-        selectProject: setActiveProjectId,
+        selectProject: (projectId: string) => {
+          if (!projects.some((project) => project.id === projectId)) return;
+          setActiveProjectId(projectId);
+          persistence.saveActiveProjectId(projectId);
+        },
         createProject,
         updateRequest,
         addQuestion,
@@ -258,6 +344,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         setApproval,
         updateMilestone,
         addChangeRequest,
+        reviewChangeRequest,
         addPrivateNote,
         resetDemo,
       }}

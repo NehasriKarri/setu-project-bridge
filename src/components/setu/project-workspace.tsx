@@ -91,7 +91,22 @@ export function ProjectWorkspace({
       content = <QuestionsPanel project={activeProject} role={role} />;
       break;
     case "blueprint":
-      content = <BlueprintPanel project={activeProject} role={role} />;
+      content = (
+        <div className="space-y-12">
+          <BlueprintPanel project={activeProject} role={role} />
+          <div className="border-t border-border pt-10">
+            <MilestonesPanel project={activeProject} role={role} />
+          </div>
+          <div className="border-t border-border pt-10">
+            <ChangesPanel project={activeProject} role={role} />
+          </div>
+          {role === "developer" && (
+            <div className="border-t border-border pt-10">
+              <PrivateNotesPanel project={activeProject} />
+            </div>
+          )}
+        </div>
+      );
       break;
     case "milestones":
       content = <MilestonesPanel project={activeProject} role={role} />;

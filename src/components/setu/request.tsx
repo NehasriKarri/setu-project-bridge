@@ -87,11 +87,20 @@ function SubmittedRequest({ project }: { project: Project }) {
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState(project.requestText);
 
-  function save() {
-    if (!draft.trim()) return;
-    updateRequest(project.id, draft);
-    setIsEditing(false);
-    toast.success("Request updated; existing requirement statuses were not changed");
+  const [isSaving, setIsSaving] = useState(false);
+
+  async function save() {
+    if (!draft.trim() || isSaving) return;
+    setIsSaving(true);
+    try {
+      await updateRequest(project.id, draft);
+      setIsEditing(false);
+      toast.success("Request updated and requirements reanalysed");
+    } catch {
+      toast.error("Could not reanalyse request. Previous project data is unchanged.");
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   return (
@@ -124,12 +133,12 @@ function SubmittedRequest({ project }: { project: Project }) {
             className="min-h-52 bg-background"
           />
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
-            Editing the request does not re-run analysis or silently reclassify requirements in this
-            demo.
+            Saving reruns local analysis. Existing client answers are preserved separately wherever
+            their requirement still matches.
           </p>
           <div className="mt-3 flex gap-2">
             <Button size="sm" onClick={save} disabled={!draft.trim()}>
-              Save request
+              {isSaving ? "Reanalysing…" : "Save and reanalyse"}
             </Button>
             <Button
               size="sm"
