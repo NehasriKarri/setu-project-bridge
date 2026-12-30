@@ -229,7 +229,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     }));
   }
 
-  function reviewChangeRequest(projectId: string, changeId: string, status: "accepted" | "declined", impact: string): void {
+  function reviewChangeRequest(projectId: string, changeId: string, status: "open" | "accepted" | "declined", impact: string): void {
     updateProject(projectId, (project) => ({
       ...project,
       changeRequests: project.changeRequests.map((change) =>
