@@ -17,7 +17,7 @@ describe("BrowserProjectPersistence", () => {
 
   it("restores project changes saved in this browser", () => {
     const persistence = new BrowserProjectPersistence(demoProjects);
-    const updatedProject = { ...demoProjects[0], name: "Updated sample project" };
+    const updatedProject = { ...demoProjects[0]!, name: "Updated sample project" };
 
     persistence.saveProject(updatedProject);
 
