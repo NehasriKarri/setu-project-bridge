@@ -137,6 +137,7 @@
   html { scroll-behavior: smooth; }
   body {
     background-color: var(--color-background);
+    background-image: radial-gradient(ellipse at 92% 4%, rgba(196, 154, 83, 0.10), transparent 28rem), radial-gradient(ellipse at 4% 48%, rgba(169, 83, 61, 0.055), transparent 24rem);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
