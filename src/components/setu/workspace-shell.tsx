@@ -54,8 +54,8 @@ export function WorkspaceShell({
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card/80">
-        <div className="mx-auto flex max-w-[1500px] flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <header className="sticky top-0 z-30 border-b border-border/80 bg-background/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
           <div className="flex items-center justify-between gap-4">
             <Link to="/" aria-label="SETU home">
               <SetuLogo />
@@ -74,8 +74,8 @@ export function WorkspaceShell({
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-[1500px] lg:grid-cols-[250px_minmax(0,1fr)]">
-        <aside className="border-b border-border bg-card/40 p-4 sm:p-6 lg:min-h-[calc(100vh-81px)] lg:border-b-0 lg:border-r lg:p-6">
+      <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[270px_minmax(0,1fr)]">
+        <aside className="border-b border-border/80 bg-secondary/25 p-4 sm:p-6 lg:sticky lg:top-[81px] lg:h-[calc(100vh-81px)] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:p-7">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
@@ -106,10 +106,10 @@ export function WorkspaceShell({
                   onClick={() => selectProject(project.id)}
                   aria-pressed={selected}
                   className={cn(
-                    "min-w-56 rounded-xl border p-3.5 text-left transition-colors lg:min-w-0 lg:w-full",
+                    "min-w-56 rounded-2xl border p-4 text-left transition-all lg:min-w-0 lg:w-full",
                     selected
-                      ? "border-primary/40 bg-primary/10"
-                      : "border-border bg-card hover:border-primary/30 hover:bg-secondary/60",
+                      ? "border-primary/45 bg-card shadow-sm ring-1 ring-primary/10"
+                      : "border-border/80 bg-card/65 hover:border-primary/35 hover:bg-card",
                   )}
                 >
                   <span className="flex items-start justify-between gap-2">
@@ -145,17 +145,17 @@ export function WorkspaceShell({
           )}
         </aside>
 
-        <main className="min-w-0 p-4 sm:p-6 lg:p-8">
-          <div className="mb-6 rounded-xl border border-accent bg-accent/35 px-4 py-3 text-sm text-accent-foreground">
+        <main className="min-w-0 p-4 sm:p-7 lg:p-10">
+          <div className="mb-7 flex items-start gap-3 rounded-2xl border border-accent/80 bg-accent/35 px-4 py-3.5 text-sm leading-6 text-accent-foreground sm:px-5">
             <strong className="font-semibold">Demo mode:</strong> role switching is a convenience,
             not authentication. Changes are local to this session; no database or live AI is
             connected.
           </div>
           <nav
-            className="mb-7 overflow-x-auto border-b border-border"
+            className="mb-8 overflow-x-auto rounded-2xl border border-border/80 bg-card/70 p-2 shadow-sm"
             aria-label={`${role} workspace navigation`}
           >
-            <div className="flex min-w-max gap-1" role="tablist">
+            <div className="flex min-w-max gap-1.5" role="tablist">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
@@ -164,7 +164,7 @@ export function WorkspaceShell({
                   aria-selected={activeTab === tab.id}
                   onClick={() => onTabChange(tab.id)}
                   className={cn(
-                    "relative px-3 py-3 text-sm font-medium transition-colors first:pl-0",
+                    "relative rounded-xl px-4 py-2.5 text-sm font-medium transition-all",
                     activeTab === tab.id
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground",
@@ -172,7 +172,7 @@ export function WorkspaceShell({
                 >
                   {tab.label}
                   {activeTab === tab.id && (
-                    <span className="absolute inset-x-3 bottom-0 h-0.5 bg-primary first:left-0" />
+                    <span className="sr-only">Selected</span>
                   )}
                 </button>
               ))}
