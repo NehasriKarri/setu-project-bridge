@@ -98,9 +98,7 @@ function Home() {
           </div>
 
           <div className="relative mx-auto w-full max-w-[650px] lg:ml-auto">
-            <div className="absolute -right-20 -top-16 h-72 w-72 rounded-full bg-accent/50 blur-3xl" aria-hidden="true" />
-            <div className="absolute -bottom-16 -left-14 h-64 w-64 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
-            <div className="relative rotate-[1deg] rounded-[2rem] border border-border/80 bg-card p-3 shadow-[0_28px_90px_-42px_rgba(67,43,31,0.35)] sm:p-5">
+            <div className="relative rounded-[1.5rem] border border-border/80 bg-card p-3 shadow-[0_24px_65px_-44px_rgba(67,43,31,0.32)] sm:p-5">
               <div className="overflow-hidden rounded-[1.4rem] border border-border bg-background">
                 <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-7">
                   <div className="flex items-center gap-3">
@@ -250,7 +248,7 @@ function Home() {
             <Link
               to="/client"
               search={{ tab: "overview" }}
-              className="group relative overflow-hidden rounded-[1.75rem] border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 sm:p-9"
+              className="group relative overflow-hidden rounded-[1.25rem] border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg sm:p-9"
             >
               <div className="absolute -right-8 -top-10 h-44 w-44 rounded-full border border-primary/10 transition-transform duration-500 group-hover:scale-125" />
               <div className="relative flex items-start justify-between">
