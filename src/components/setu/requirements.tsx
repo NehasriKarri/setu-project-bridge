@@ -136,12 +136,17 @@ export function RequirementExplorer({ project }: { project: Project }) {
   return (
     <div className="space-y-7">
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        {statuses.map((status) => (
-          <div key={status} className="rounded-2xl border border-border bg-card p-3.5 sm:p-4">
-            <p className="text-2xl font-semibold text-foreground">{countRequirements(project, status)}</p>
-            <p className="mt-1 text-xs capitalize text-muted-foreground">{status}</p>
-          </div>
-        ))}
+        {statuses.map((status) => {
+          const palette = status === "confirmed" ? { bg: "#E8EDE4", ink: "#304633", mark: "✓", caption: "Has evidence" } : status === "unclear" ? { bg: "#F2E7CC", ink: "#624315", mark: "?", caption: "Needs a decision" } : { bg: "#F2DED5", ink: "#713C2E", mark: "—", caption: "Not mentioned" };
+          return (
+            <div key={status} className="relative overflow-hidden rounded-2xl border border-[#D8C7B8] p-3.5 sm:p-4" style={{ backgroundColor: palette.bg, color: palette.ink }}>
+              <span aria-hidden="true" className="absolute -right-2 -top-5 font-display text-7xl opacity-[0.10]">{palette.mark}</span>
+              <p className="relative text-3xl font-semibold tabular-nums">{countRequirements(project, status)}</p>
+              <p className="relative mt-1 text-sm font-semibold capitalize">{status}</p>
+              <p className="relative mt-1 hidden text-[11px] sm:block">{palette.caption}</p>
+            </div>
+          );
+        })}
       </div>
       <div className="rounded-2xl border border-[#D8C7B8] bg-[#F5EFE6] p-4 text-sm leading-6 text-foreground">
         <p className="font-semibold">Follow the evidence, not the assumption.</p>
