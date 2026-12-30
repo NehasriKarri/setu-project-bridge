@@ -126,7 +126,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           ...requirement,
           // A direct, non-hedged client answer resolves the linked item in this demo.
           // Hedged answers remain Unclear; the original request is never overwritten.
-          status: stillUnclear ? requirement.status : "confirmed",
+          status: stillUnclear ? "unclear" : "confirmed",
           evidence: [
             ...requirement.evidence,
             {
