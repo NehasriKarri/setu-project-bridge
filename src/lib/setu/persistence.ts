@@ -1,14 +1,41 @@
 import type { Project } from "./types";
 
-/** Replace this interface with a real repository when persistence is added. */
+const STORAGE_KEY = "setu.demo.projects.v1";
+
+/** Replace this interface with a remote repository when real persistence is added. */
 export interface ProjectPersistence {
   listSnapshot(): Project[];
+  hydrate(): Project[];
   saveProject(project: Project): void;
   replaceAll(projects: Project[]): void;
 }
 
-/** Session-only storage. It does not survive a refresh and makes no durability claim. */
-export class InMemoryProjectPersistence implements ProjectPersistence {
+function isProjectList(value: unknown): value is Project[] {
+  if (!Array.isArray(value)) return false;
+  return value.every(
+    (item) =>
+      typeof item === "object" &&
+      item !== null &&
+      typeof item.id === "string" &&
+      typeof item.name === "string" &&
+      typeof item.originalRequest === "string" &&
+      Array.isArray(item.requirements) &&
+      Array.isArray(item.questions) &&
+      Array.isArray(item.blueprint) &&
+      Array.isArray(item.milestones) &&
+      Array.isArray(item.changeRequests) &&
+      Array.isArray(item.privateNotes) &&
+      typeof item.approvals === "object" &&
+      item.approvals !== null,
+  );
+}
+
+/**
+ * Browser-local demo storage. Data stays in this browser and is not synced to
+ * another device, account or server. The server render always starts from the
+ * sample data; hydrate() reads localStorage after the app mounts.
+ */
+export class BrowserProjectPersistence implements ProjectPersistence {
   private projects: Project[];
 
   constructor(initialProjects: Project[]) {
@@ -19,14 +46,42 @@ export class InMemoryProjectPersistence implements ProjectPersistence {
     return this.projects;
   }
 
+  hydrate(): Project[] {
+    if (typeof window === "undefined") return this.projects;
+
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (!saved) return this.projects;
+
+      const parsed: unknown = JSON.parse(saved);
+      if (isProjectList(parsed)) this.projects = parsed;
+    } catch {
+      // Keep the seeded demo data if storage is unavailable or invalid.
+    }
+
+    return this.projects;
+  }
+
   saveProject(project: Project): void {
     const exists = this.projects.some((item) => item.id === project.id);
     this.projects = exists
       ? this.projects.map((item) => (item.id === project.id ? project : item))
       : [...this.projects, project];
+    this.persist();
   }
 
   replaceAll(projects: Project[]): void {
     this.projects = projects;
+    this.persist();
+  }
+
+  private persist(): void {
+    if (typeof window === "undefined") return;
+
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(this.projects));
+    } catch {
+      // The in-memory demo remains usable if browser storage is blocked or full.
+    }
   }
 }
