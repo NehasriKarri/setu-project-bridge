@@ -94,6 +94,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       ...project,
       requestText: requestText.trim(),
       requestEdited: true,
+      approvals: { client: "pending", developer: "pending" },
     }));
   }
 
@@ -146,6 +147,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         questions: project.questions.map((item) =>
           item.id === questionId ? updatedQuestion : item,
         ),
+        approvals: { client: "pending", developer: "pending" },
       };
     });
   }
@@ -158,6 +160,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   ): void {
     updateProject(projectId, (project) => ({
       ...project,
+      approvals: { client: "pending", developer: "pending" },
       blueprint: project.blueprint.map((section) =>
         section.id === sectionId
           ? {
@@ -189,6 +192,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     };
     updateProject(projectId, (project) => ({
       ...project,
+      approvals: { client: "pending", developer: "pending" },
       blueprint: [...project.blueprint, section],
     }));
   }
