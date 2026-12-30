@@ -41,6 +41,38 @@ function Home() {
 
   return (
     <div className="min-h-screen overflow-hidden bg-background text-foreground">
+      <div
+        aria-hidden="true"
+        className="setu-intro fixed inset-0 z-[100] flex items-center justify-center bg-[#f5f0e7] text-[#39251f]"
+      >
+        <div className="setu-intro-frame absolute inset-5 border border-[#39251f]/15 sm:inset-8" />
+        <div className="relative flex flex-col items-center px-6 text-center">
+          <p className="setu-intro-kicker text-[10px] font-semibold uppercase tracking-[0.32em] text-[#986044]">
+            A clearer way to begin
+          </p>
+          <div className="setu-intro-brand mt-8 flex items-center gap-3">
+            <svg aria-hidden="true" className="h-12 w-12 text-[#986044] sm:h-14 sm:w-14" viewBox="0 0 32 32" fill="none">
+              <path d="M5 23.5h22M8 23.5V13m16 10.5V13M5 13h22" stroke="currentColor" strokeWidth="1.7" />
+              <path d="M8 13c2.5-5.3 13.5-5.3 16 0" stroke="currentColor" strokeWidth="1.7" />
+              <path d="M12 13v5m8-5v5" stroke="currentColor" strokeWidth="1.7" />
+            </svg>
+            <span className="font-display text-5xl font-semibold tracking-[0.16em] sm:text-6xl">SETU</span>
+          </div>
+          <div className="setu-intro-rule mt-8 h-px w-0 bg-[#986044]" />
+          <p className="setu-intro-tagline mt-5 font-display text-xl italic text-[#725344] sm:text-2xl">
+            From first thought to shared direction.
+          </p>
+          <span className="setu-intro-index mt-12 text-[9px] font-medium uppercase tracking-[0.28em] text-[#986044]/75">
+            Client · Developer · One understanding
+          </span>
+        </div>
+        <span className="setu-intro-corner absolute bottom-8 left-10 text-[9px] uppercase tracking-[0.22em] text-[#986044]/65">
+          Make the brief make sense
+        </span>
+        <span className="setu-intro-corner absolute bottom-8 right-10 text-[9px] uppercase tracking-[0.22em] text-[#986044]/65">
+          Est. for better beginnings
+        </span>
+      </div>
       <header className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 sm:px-8 lg:px-14">
         <SetuLogo />
         <div className="flex items-center gap-3">
@@ -98,9 +130,7 @@ function Home() {
           </div>
 
           <div className="relative mx-auto w-full max-w-[650px] lg:ml-auto">
-            <div className="absolute -right-20 -top-16 h-72 w-72 rounded-full bg-accent/50 blur-3xl" aria-hidden="true" />
-            <div className="absolute -bottom-16 -left-14 h-64 w-64 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
-            <div className="relative rotate-[1deg] rounded-[2rem] border border-border/80 bg-card p-3 shadow-[0_28px_90px_-42px_rgba(67,43,31,0.35)] sm:p-5">
+            <div className="relative rounded-[1.5rem] border border-border/80 bg-card p-3 shadow-[0_24px_65px_-44px_rgba(67,43,31,0.32)] sm:p-5">
               <div className="overflow-hidden rounded-[1.4rem] border border-border bg-background">
                 <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-7">
                   <div className="flex items-center gap-3">
@@ -250,7 +280,7 @@ function Home() {
             <Link
               to="/client"
               search={{ tab: "overview" }}
-              className="group relative overflow-hidden rounded-[1.75rem] border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 sm:p-9"
+              className="group relative overflow-hidden rounded-[1.25rem] border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg sm:p-9"
             >
               <div className="absolute -right-8 -top-10 h-44 w-44 rounded-full border border-primary/10 transition-transform duration-500 group-hover:scale-125" />
               <div className="relative flex items-start justify-between">
