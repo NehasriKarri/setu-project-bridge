@@ -114,8 +114,8 @@ function RequirementGroup({
     missing: "Not stated yet",
   };
   return (
-    <section>
-      <div className="mb-3 flex items-center gap-2">
+    <section className="overflow-hidden rounded-2xl border border-[#D8C7B8] bg-[#FFFDF8] p-4 sm:p-5">
+      <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#E6DDD3] pb-3">
         {status === "confirmed" && <ShieldCheck className="h-4 w-4 text-success" aria-hidden="true" />}
         {status === "unclear" && <CircleHelp className="h-4 w-4 text-warning" aria-hidden="true" />}
         {status === "missing" && <FileQuestion className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
