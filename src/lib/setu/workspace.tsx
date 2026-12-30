@@ -120,14 +120,19 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       };
       const requirements = project.requirements.map((requirement) => {
         if (requirement.id !== question.requirementId) return requirement;
+        const clarification = answer.trim();
+        const stillUnclear = /\\b(maybe|perhaps|possibly|not sure|undecided|haven't decided|have not decided|could|might|unsure)\\b/i.test(clarification);
         return {
           ...requirement,
+          // A direct, non-hedged client answer resolves the linked item in this demo.
+          // Hedged answers remain Unclear; the original request is never overwritten.
+          status: stillUnclear ? "unclear" : "confirmed",
           evidence: [
             ...requirement.evidence,
             {
               id: `evidence-${questionId}-${Date.now()}`,
               kind: "client_clarification" as const,
-              quote: answer.trim(),
+              quote: clarification,
               author: `${project.clientName} · clarification answer`,
               createdAt: answeredAt,
             },

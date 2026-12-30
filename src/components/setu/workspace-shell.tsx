@@ -20,22 +20,17 @@ export type WorkspaceTab =
   | "notes";
 
 const clientTabs: { id: WorkspaceTab; label: string }[] = [
-  { id: "overview", label: "Overview" },
-  { id: "request", label: "My request" },
-  { id: "questions", label: "Questions" },
-  { id: "blueprint", label: "Blueprint" },
-  { id: "milestones", label: "Milestones" },
-  { id: "changes", label: "Changes" },
+  { id: "overview", label: "Home" },
+  { id: "request", label: "Project request" },
+  { id: "questions", label: "Clarifications" },
+  { id: "blueprint", label: "Project plan" },
 ];
 
 const developerTabs: { id: WorkspaceTab; label: string }[] = [
-  { id: "overview", label: "Overview" },
-  { id: "analysis", label: "Request analysis" },
-  { id: "questions", label: "Questions" },
-  { id: "blueprint", label: "Blueprint" },
-  { id: "milestones", label: "Milestones" },
-  { id: "changes", label: "Changes" },
-  { id: "notes", label: "Private notes" },
+  { id: "overview", label: "Home" },
+  { id: "analysis", label: "Project request" },
+  { id: "questions", label: "Clarifications" },
+  { id: "blueprint", label: "Project plan" },
 ];
 
 export function WorkspaceShell({
@@ -178,6 +173,14 @@ export function WorkspaceShell({
               ))}
             </div>
           </nav>
+          {(activeTab === "blueprint" || activeTab === "milestones" || activeTab === "changes" || activeTab === "notes") && (
+            <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-border/70 pb-4" aria-label="More project tools">
+              <span className="mr-1 text-xs font-medium text-muted-foreground">Project tools</span>
+              <button type="button" onClick={() => onTabChange("milestones")} aria-current={activeTab === "milestones" ? "page" : undefined} className={cn("rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring", activeTab === "milestones" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-accent")}>Milestones</button>
+              <button type="button" onClick={() => onTabChange("changes")} aria-current={activeTab === "changes" ? "page" : undefined} className={cn("rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring", activeTab === "changes" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-accent")}>Change requests</button>
+              {role === "developer" && <button type="button" onClick={() => onTabChange("notes")} aria-current={activeTab === "notes" ? "page" : undefined} className={cn("rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring", activeTab === "notes" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-accent")}>Private notes · developer</button>}
+            </div>
+          )}
           {children}
         </main>
       </div>
