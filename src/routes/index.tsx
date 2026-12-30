@@ -1,23 +1,209 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ArrowUpRight,
+  Check,
+  Code2,
+  FileText,
+  GitBranch,
+  MessageSquareText,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
+import { SetuLogo } from "@/components/setu/logo";
+import { useWorkspace } from "@/lib/setu/workspace";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "SETU · A bridge from intent to execution" },
+      {
+        name: "description",
+        content:
+          "SETU turns an unstructured client request into an agreed, traceable project blueprint before work begins.",
+      },
+      { property: "og:title", content: "SETU · A bridge from intent to execution" },
+      {
+        property: "og:description",
+        content: "A two-sided collaboration workspace for clients and developers.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
+  const { projects } = useWorkspace();
+  const project = projects[0];
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background">
+      <header className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-6 sm:px-8 lg:px-12">
+        <SetuLogo />
+        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" /> First
+          milestone · demo
+        </span>
+      </header>
+      <main className="mx-auto max-w-[1400px] px-5 pb-16 sm:px-8 lg:px-12">
+        <section className="grid items-center gap-12 py-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20 lg:py-20">
+          <div>
+            <p className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.16em] text-primary">
+              <GitBranch className="h-4 w-4" aria-hidden="true" /> Client intent · developer
+              execution
+            </p>
+            <h1 className="mt-6 max-w-2xl font-display text-5xl leading-[1.04] tracking-[-0.02em] text-foreground sm:text-6xl lg:text-7xl">
+              A bridge between what you mean and what gets built.
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
+              SETU turns an unstructured request into a shared, evidence-backed blueprint — so both
+              sides can agree before work begins.
+            </p>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              <Link
+                to="/client"
+                search={{ tab: "overview" }}
+                className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-primary/5"
+              >
+                <div className="flex items-start justify-between">
+                  <span className="rounded-xl bg-primary/10 p-3 text-primary">
+                    <UserRound className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <ArrowUpRight
+                    className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                    aria-hidden="true"
+                  />
+                </div>
+                <h2 className="mt-6 text-lg font-semibold text-foreground">Client Portal</h2>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Share your request, answer questions and approve the blueprint.
+                </p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                  Enter as client <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </Link>
+              <Link
+                to="/developer"
+                search={{ tab: "overview" }}
+                className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-primary/5"
+              >
+                <div className="flex items-start justify-between">
+                  <span className="rounded-xl bg-accent p-3 text-accent-foreground">
+                    <Code2 className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <ArrowUpRight
+                    className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                    aria-hidden="true"
+                  />
+                </div>
+                <h2 className="mt-6 text-lg font-semibold text-foreground">Developer Portal</h2>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Review evidence, clarify scope and shape an executable plan.
+                </p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                  Enter as developer <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </Link>
+            </div>
+            <p className="mt-5 text-xs leading-5 text-muted-foreground">
+              Demo role selection only. No accounts, authentication or external services are
+              connected.
+            </p>
+          </div>
+          <div className="relative">
+            <div
+              className="absolute -left-4 -top-4 h-24 w-24 rounded-full bg-accent/40 blur-2xl"
+              aria-hidden="true"
+            />
+            <div className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+              <div className="border-b border-border bg-secondary/45 px-5 py-4 sm:px-7">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    The SETU bridge
+                  </span>
+                  <span className="rounded-full bg-success/10 px-2.5 py-1 text-xs font-medium text-success">
+                    Traceable by design
+                  </span>
+                </div>
+              </div>
+              <div className="space-y-1 p-5 sm:p-7">
+                <div className="rounded-xl border border-border bg-background p-4">
+                  <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                    <FileText className="h-4 w-4 text-primary" aria-hidden="true" /> Original client
+                    request
+                  </div>
+                  <p className="mt-3 text-sm leading-6 text-foreground/85">
+                    “We need a wholesale portal for approved stockists. We have not decided whether
+                    they should see live inventory.”
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 py-2 pl-5">
+                  <span className="h-8 w-px bg-primary/40" aria-hidden="true" />
+                  <span className="text-xs text-muted-foreground">Evidence stays attached</span>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-success/20 bg-success/5 p-4">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-success">
+                      <Check className="h-4 w-4" aria-hidden="true" /> Confirmed
+                    </div>
+                    <p className="mt-2 text-sm leading-6 text-foreground">
+                      Wholesale catalogue access
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-warning/20 bg-warning/5 p-4">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-warning">
+                      <MessageSquareText className="h-4 w-4" aria-hidden="true" /> Unclear
+                    </div>
+                    <p className="mt-2 text-sm leading-6 text-foreground">
+                      Live inventory visibility
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 py-2 pl-5">
+                  <span className="h-8 w-px bg-primary/40" aria-hidden="true" />
+                  <span className="text-xs text-muted-foreground">
+                    Questions become shared clarity
+                  </span>
+                </div>
+                <div className="rounded-xl border border-primary/25 bg-primary/5 p-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-primary">
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Agreed blueprint
+                  </div>
+                  <p className="mt-2 text-sm leading-6 text-foreground">
+                    A plan both sides can review, edit and explicitly approve.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        {project && (
+          <section className="mt-4 rounded-2xl border border-border bg-secondary/45 p-5 sm:p-6">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  Ready to explore
+                </p>
+                <h2 className="mt-2 text-lg font-semibold text-foreground">{project.name}</h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  A realistic sample project with requirements, questions, approvals and milestones.
+                </p>
+              </div>
+              <Link
+                to="/developer"
+                search={{ tab: "analysis" }}
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Open sample project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+        )}
+      </main>
+      <footer className="border-t border-border px-5 py-6 text-center text-xs text-muted-foreground sm:px-8">
+        SETU · a calmer way to reach a shared understanding.
+      </footer>
     </div>
   );
 }

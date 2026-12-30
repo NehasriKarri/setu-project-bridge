@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SETU architecture
+- Keep SETU domain models, demo services and local workflow state in `src/lib/setu/`; keep presentation panels in `src/components/setu/` so future analysis and persistence providers can replace the service boundaries without rewriting the views.

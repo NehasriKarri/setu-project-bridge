@@ -1,29 +1,57 @@
-# Welcome to your Lovable project
+# SETU
 
-This project was built with [Lovable](https://lovable.dev).
+SETU is a two-sided collaboration workspace for clients and developers. It turns an unstructured client request into an agreed, traceable project blueprint before work begins. The name means a bridge between client intent and developer execution.
 
-## Build with Lovable
+## Current status
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+This is the **first frontend milestone**. It is a polished, responsive demo with realistic local data and working local interactions. It is not a complete product and does not claim to provide persistence, authentication, secure role-based access, or live AI analysis.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Run locally
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+The project uses TanStack Start, React, TypeScript, Tailwind CSS and the existing shadcn-style UI components.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
 
-## Built with
+Open the local URL printed by the dev server. To check the production build:
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+```sh
+bun run build
+bun run test
+```
+
+## Explore the demo
+
+1. Open `/` and choose **Client Portal** or **Developer Portal**.
+2. Use the visible demo role switch to move between the two views.
+3. Open the Northstar Trade Portal sample project.
+4. Review Confirmed, Unclear and Missing requirements and their source quotes.
+5. Add a clarification question as the developer, then answer it as the client.
+6. Edit the request or a blueprint section. User-edited content is labelled separately.
+7. Request changes or approve the blueprint. Milestones and change requests unlock only when both roles approve.
+8. Update milestone statuses as the developer and add private notes in the developer-only area.
+
+The reset icon in the project sidebar restores the original sample data for the current session.
+
+## Architecture
+
+- `src/lib/setu/types.ts` contains the shared typed models: `Project`, `Requirement`, `EvidenceSource`, `ClarificationQuestion`, `BlueprintSection`, `Milestone`, `ChangeRequest` and `PrivateNote`.
+- `src/lib/setu/demo-data.ts` contains the seeded Northstar Ceramics project. Demo data is not loaded from a server.
+- `src/lib/setu/analysis.ts` defines `RequirementAnalysisService` and a deterministic `MockRequirementAnalysisService`. It only confirms explicit statements and keeps ambiguous statements unclear. It is not an AI integration.
+- `src/lib/setu/persistence.ts` defines `ProjectPersistence` and an explicitly session-only `InMemoryProjectPersistence`. A future repository can replace this boundary.
+- `src/lib/setu/workspace.tsx` owns the shared local project state and workflow actions used by both portals.
+- `src/components/setu/` contains the reusable workspace shell, evidence components and role-specific panels.
+- `src/routes/` contains the entry screen and the `/client` and `/developer` routes.
+
+## Not implemented yet
+
+- Real authentication, accounts, authorization or secure role-based access.
+- Database or remote persistence. Refreshing the browser resets local changes.
+- A real extraction or AI provider. The analysis service is a conservative local mock.
+- Real email notifications, file uploads, payments, external integrations or deployment.
+- Server-side enforcement of private notes. They are separated in the UI and state model for this demo, but are not a security boundary.
+- Real-time collaboration, notifications, milestone creation and change-request resolution workflows.
+
+The sample names, email address, dates and project details are fictional demo content.
