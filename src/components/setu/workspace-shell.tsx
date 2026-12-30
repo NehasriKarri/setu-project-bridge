@@ -166,8 +166,8 @@ export function WorkspaceShell({
                   className={cn(
                     "relative rounded-xl px-4 py-2.5 text-sm font-medium transition-all",
                     activeTab === tab.id
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-foreground",
+                      ? "bg-foreground text-background shadow-sm"
+                      : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground",
                   )}
                 >
                   {tab.label}
