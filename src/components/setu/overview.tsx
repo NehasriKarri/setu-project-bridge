@@ -4,6 +4,8 @@ import {
   FileText,
   MessageCircleQuestion,
   ShieldCheck,
+  CircleHelp,
+  ListChecks,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,7 +32,7 @@ export function OverviewPanel({
   const progress = milestoneProgress(project);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-sm font-medium uppercase tracking-[0.12em] text-primary">
@@ -48,32 +50,50 @@ export function OverviewPanel({
           {projectPhase(project)}
         </span>
       </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-xs text-muted-foreground">Confirmed requirements</p>
-          <p className="mt-2 text-2xl font-semibold text-foreground">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <div className="relative overflow-hidden rounded-2xl border border-success/20 bg-card p-4 shadow-sm sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-medium text-muted-foreground">Confirmed requirements</p>
+            <CheckCircle2 className="h-4 w-4 text-success" aria-hidden="true" />
+          </div>
+          <p className="mt-4 font-display text-4xl leading-none text-foreground">
             {countRequirements(project, "confirmed")}
           </p>
+          <p className="mt-2 text-[11px] text-muted-foreground">Backed by source evidence</p>
         </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-xs text-muted-foreground">Open questions</p>
-          <p className="mt-2 text-2xl font-semibold text-foreground">{openQuestions}</p>
+        <div className="relative overflow-hidden rounded-2xl border border-warning/20 bg-card p-4 shadow-sm sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-medium text-muted-foreground">Open questions</p>
+            <CircleHelp className="h-4 w-4 text-warning" aria-hidden="true" />
+          </div>
+          <p className="mt-4 font-display text-4xl leading-none text-foreground">{openQuestions}</p>
+          <p className="mt-2 text-[11px] text-muted-foreground">Waiting for clarification</p>
         </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-xs text-muted-foreground">Blueprint</p>
-          <p className="mt-2 text-sm font-semibold text-foreground">
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-medium text-muted-foreground">Blueprint status</p>
+            <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
+          </div>
+          <p className="mt-4 font-display text-3xl leading-none text-foreground">
             {approved ? "Approved" : "In review"}
           </p>
+          <p className="mt-2 text-[11px] text-muted-foreground">Both roles decide separately</p>
         </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-xs text-muted-foreground">Milestone progress</p>
-          <p className="mt-2 text-2xl font-semibold text-foreground">
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-medium text-muted-foreground">Milestone progress</p>
+            <ListChecks className="h-4 w-4 text-primary" aria-hidden="true" />
+          </div>
+          <p className="mt-4 font-display text-4xl leading-none text-foreground">
             {approved ? `${progress}%` : "—"}
+          </p>
+          <p className="mt-2 text-[11px] text-muted-foreground">
+            {approved ? "Work in progress" : "Unlocks after approval"}
           </p>
         </div>
       </div>
-      <div className="grid items-start gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-        <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+      <div className="grid items-start gap-5 xl:grid-cols-[1.15fr_0.85fr]">
+        <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <FileText className="h-5 w-5 text-primary" aria-hidden="true" />
@@ -95,7 +115,7 @@ export function OverviewPanel({
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </section>
-        <section className="rounded-xl border border-border bg-secondary/55 p-5 sm:p-6">
+        <section className="rounded-2xl border border-border bg-secondary/55 p-5 sm:p-7">
           <h2 className="font-semibold text-foreground">Next useful step</h2>
           <div className="mt-4 space-y-4">
             {!approved && (
